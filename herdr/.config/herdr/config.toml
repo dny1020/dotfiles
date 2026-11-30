@@ -6,7 +6,7 @@ onboarding = false
 [theme]
 name = "gruvbox"
 
-# Misma paleta que tmux.conf: Gruvbox dark + amarillo opaco #d79921 (barra de i3)
+# Misma paleta que tmux.conf: Gruvbox dark + amarillo opaco #d79921
 auto_switch = false
 [theme.custom]
 accent = "#d79921"

@@ -1,4 +1,4 @@
--- Estetica: Gruvbox dark hard, el mismo #1d2021 que i3bar, rofi y VS Code.
+-- Estetica: Gruvbox dark hard, el mismo #1d2021 que VS Code.
 return {
   {
     "ellisonleao/gruvbox.nvim",

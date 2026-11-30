@@ -12,6 +12,8 @@ zsh-autosuggestions
 zsh-syntax-highlighting
 starship
 tmux
+# Portapapeles de tmux y nvim (WSLg lo sincroniza con Windows)
+xclip
 stow
 git
 gh

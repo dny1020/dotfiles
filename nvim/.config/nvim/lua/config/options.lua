@@ -7,7 +7,7 @@ vim.g.maplocalleader = " "
 local opt = vim.opt
 
 -- Apariencia
-opt.termguicolors = true -- color verdadero (necesario para Dracula en Alacritty)
+opt.termguicolors = true -- color verdadero
 opt.number = true
 opt.relativenumber = false
 opt.cursorline = true
@@ -32,7 +32,7 @@ opt.splitright = true
 opt.splitbelow = true
 opt.updatetime = 250 -- faster CursorHold: gitsigns blame and LSP highlights
 
--- Portapapeles del sistema (xclip en X11): `y` copia y `p` pega contra el
+-- Portapapeles del sistema (xclip vía WSLg): `y` copia y `p` pega contra el
 -- clipboard, así que pegar de la web es `p` en modo normal y no pasa por el
 -- teclado del terminal — no hay autoindent que lo escalone.
 opt.clipboard = "unnamedplus"

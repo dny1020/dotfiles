@@ -1,30 +1,24 @@
 # Dotfiles
 
-Configuración para Debian nativo y Debian WSL con GNU Stow: zsh, Neovim,
-terminal y Claude Code. Escritorio i3 en Debian nativo e IA local con
-llama.cpp opcional.
+Configuración para Debian WSL con GNU Stow: zsh, Neovim, terminal y Claude
+Code, con IA local opcional mediante llama.cpp. El escritorio de la laptop con
+Debian nativo vive en la rama `debian_nativo`.
 
-## Ramas e instalación
-
-- `debian_nativo`: laptop con escritorio i3.
-- `debian_wsl`: Debian dentro de Windows, sin instalar ni enlazar el escritorio.
+## Instalación
 
 ```bash
-# En WSL, cambia el nombre de rama por debian_wsl.
-git clone --branch debian_nativo <repo> ~/dotfiles
+git clone --branch debian_wsl <repo> ~/dotfiles
 cd ~/dotfiles
 sudo bash setup_debian.sh
 ```
 
-El instalador detecta WSL y comprueba que la rama corresponda al entorno.
-Instala paquetes sin recomendaciones de apt, enlaza la configuración y deja
-zsh como shell. Neovim se descarga del release oficial en `~/.local/nvim`;
-sus plugins se sincronizan con `lazy-lock.json`.
+El instalador solo corre en WSL. Instala paquetes sin recomendaciones de apt,
+enlaza la configuración y deja zsh como shell. Neovim se descarga del release
+oficial en `~/.local/nvim`; sus plugins se sincronizan con `lazy-lock.json`.
 
 | Lista | Cuándo se instala |
 |---|---|
 | `packages.txt` | Siempre: terminal, desarrollo y compilación de llama.cpp |
-| `packages_debian_nativo.txt` | Solo nativo: utilidades de escritorio |
 | `packages_extras.txt` | Con `--with-extras`: infraestructura, depuración y PHP |
 
 ```bash
@@ -35,32 +29,23 @@ Los extras incluyen Docker, Ansible, AWS CLI, Terraform, GDB y Valgrind.
 Los repos de Docker y HashiCorp solo se añaden con los extras. No se instala
 LaTeX ni se eliminan paquetes existentes.
 
-En cada equipo, trabaja y sube cambios en su rama. Usa `git pull --ff-only`
-antes de editar y `git push` después de guardar los commits. Comparte cambios
-puntuales con `git cherry-pick <commit>` para evitar mezclar ajustes de equipos.
+Trabaja y sube los cambios de este equipo en `debian_wsl`. Usa
+`git pull --ff-only` antes de editar. Para compartir un cambio con la otra rama,
+usa `git cherry-pick <commit>`.
 
 ## Configuración
 
-| Paquetes de Stow | Función | Entorno |
-|---|---|---|
-| `zsh`, `tmux`, `herdr` | Shell y multiplexores; herdr arranca si está disponible | Ambos |
-| `nvim` | Editor, LSP, búsqueda, formato y autocompletado | Ambos |
-| `claude` | Instrucciones, agentes, skills y settings de Claude Code | Ambos |
-| `llama` | Servicio de usuario `llama-server` | Ambos |
-| `tealdeer`, `scripts` | tldr y comando `verify` | Ambos |
-| `alacritty`, `i3`, `autorandr` | Terminal, gestor de ventanas y monitores | Nativo |
-| `dunst`, `rofi`, `picom`, `gtk`, `xresources` | Notificaciones, launcher y apariencia Gruvbox | Nativo |
-| `pipewire`, `redshift`, `libinput-gestures` | Audio, luz nocturna y gestos | Nativo |
-| `bin`, `templates` | Scripts de escritorio y plantillas | Nativo |
+| Paquetes de Stow | Función |
+|---|---|
+| `zsh`, `tmux`, `herdr` | Shell y multiplexores; herdr arranca si está disponible |
+| `nvim` | Editor, LSP, búsqueda, formato y autocompletado |
+| `claude` | Instrucciones, agentes, skills y settings de Claude Code |
+| `llama` | Servicio de usuario `llama-server` |
+| `tealdeer`, `scripts` | tldr y comando `verify` |
 
-Los binarios de herdr y llama.cpp se instalan aparte. La lista nativa todavía
-no incluye todas las dependencias del escritorio: i3, dunst, rofi, picom,
-redshift, playerctl, wireplumber y papirus-icon-theme deben estar instalados.
-El instalador no retira enlaces de escritorio aplicados antes en WSL.
-
-El prompt usa Nerd Font. Alacritty admite ajustes por equipo en `local.toml`.
-En i3, `Super+p` aplica el perfil de monitores y `Super+Shift+x` bloquea la sesión.
-En WSL el portapapeles usa `clip.exe`.
+Los binarios de herdr y llama.cpp se instalan aparte. El prompt usa una Nerd
+Font, que se configura en la terminal de Windows. El portapapeles usa `xclip`
+(sincronizado por WSLg) y `clip.exe`.
 
 ## llama.cpp
 
@@ -88,9 +73,10 @@ Claude puede usar `~/.claude/CLAUDE.local.md` para contexto de cada equipo.
 |---|---|
 | `~/.zsh_secrets` | Secretos de shell |
 | `~/.zshrc.local` | Alias y variables del equipo |
-| `~/.config/alacritty/local.toml` | Ajustes de terminal |
 | `~/.config/llama-server.env` | Variables del servidor local |
 | `~/.gitconfig` | Identidad y preferencias de Git |
+| `~/.config/claude-az.env` | Variables de `claude-az` (Claude Code contra Azure) |
+| `~/.config/claude-ntfy-topic` | Topic de ntfy para las notificaciones de Claude Code |
 
 `git/.gitconfig` sirve como referencia y no se enlaza automáticamente.
 Los archivos reales que el instalador necesita reemplazar se guardan en
@@ -102,5 +88,5 @@ Los archivos reales que el instalador necesita reemplazar se guardan en
 bash scripts/.local/bin/verify
 ```
 
-Valida la sintaxis de shell, la selección de entorno y paquetes, y el formato
-del diff. No instala paquetes ni modifica servicios.
+Valida la sintaxis de shell, los paquetes del instalador y el formato del diff.
+No instala paquetes ni modifica servicios.

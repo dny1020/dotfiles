@@ -73,14 +73,8 @@ wt() {
   cd "$dir"
 }
 
-# clip: copiar stdin al portapapeles (Linux X11 / WSL)
-if [[ -n "$WSL_DISTRO_NAME$WSL_INTEROP" ]] && command -v clip.exe >/dev/null; then
-  alias clip='clip.exe'
-elif command -v xclip >/dev/null; then
-  alias clip='xclip -selection clipboard'
-elif command -v clip.exe >/dev/null; then
-  alias clip='clip.exe'
-fi
+# clip: copiar stdin al portapapeles de Windows
+command -v clip.exe >/dev/null && alias clip='clip.exe'
 
 # AWS local: siempre usa el endpoint del contenedor y credenciales no reales.
 alias awsl='AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test aws'
