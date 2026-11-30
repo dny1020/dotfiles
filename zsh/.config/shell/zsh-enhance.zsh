@@ -19,17 +19,9 @@ bindkey '^[[B' down-line-or-beginning-search  # flecha abajo
 bindkey '^[OA' up-line-or-beginning-search    # variante (terminal en modo app)
 bindkey '^[OB' down-line-or-beginning-search
 
-# Los plugins viven en rutas distintas según el SO:
-#   Debian/WSL: /usr/share/<plugin>/         (apt)
-#   macOS:      $(brew --prefix)/share/<plugin>/  (brew; /opt/homebrew o /usr/local)
-_plugin_source() {  # busca y sourcea la primera ruta que exista
-  local f
-  for f in "/usr/share/$1/$1.zsh" \
-           "/opt/homebrew/share/$1/$1.zsh" \
-           "/usr/local/share/$1/$1.zsh"; do
-    [[ -f "$f" ]] && { source "$f"; return 0; }
-  done
-  return 1
+# Plugins de apt en /usr/share/<plugin>/
+_plugin_source() {
+  [[ -f "/usr/share/$1/$1.zsh" ]] && source "/usr/share/$1/$1.zsh"
 }
 
 # --- zsh-autosuggestions (la sugerencia gris desde historial) ---------------

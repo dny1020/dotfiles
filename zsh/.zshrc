@@ -96,6 +96,13 @@ awsp() {
 alias tf-local='AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test terraform'
 alias tf-prod='env -u AWS_ENDPOINT_URL -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN -u AWS_SECURITY_TOKEN AWS_PROFILE="${AWS_PROD_PROFILE:-default}" terraform'
 
+# Claude Code contra Azure (Foundry); `claude` sigue usando la suscripción.
+# Valores en ~/.config/claude-az.env (no versionado), cargados solo en el subshell.
+claude-az() {
+  [[ -r ~/.config/claude-az.env ]] || { echo "falta ~/.config/claude-az.env" >&2; return 1; }
+  ( set -a; source ~/.config/claude-az.env; set +a; claude "$@" )
+}
+
 # Secretos y ajustes por máquina (no versionados; ver README)
 [[ -f ~/.zsh_secrets ]] && source ~/.zsh_secrets
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

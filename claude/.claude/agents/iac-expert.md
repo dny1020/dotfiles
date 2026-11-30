@@ -32,13 +32,13 @@ You are an Infrastructure as Code expert specializing in homelab and self-hosted
 
 ## TLS / Certbot
 
-- Wildcard cert target: `*.danilocloud.me` via DNS-01 challenge (Cloudflare or RFC2136).
-- Store certs at `/etc/letsencrypt/live/danilocloud.me/`.
+- Wildcard cert target: `*.<dominio>` via DNS-01 challenge (Cloudflare or RFC2136).
+- Store certs at `/etc/letsencrypt/live/<dominio>/`.
 - Automate renewal with a systemd timer, not cron, and include a deploy hook to reload the reverse proxy.
 
 ## WireGuard
 
-- Peer connections use DNS hostname `vpn.danilocloud.me`, never a raw IP.
+- Peer connections use DNS hostname `vpn.<dominio>`, never a raw IP.
 - Config template at `roles/wireguard/templates/wg0.conf.j2`.
 - Validate config with `wg showconf wg0` after deploy.
 

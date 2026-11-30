@@ -4,7 +4,7 @@
 # (Versionado en el repo dotfiles; sourceado desde ~/.zshrc.)
 
 # --- bat reemplaza a cat / fd reemplaza a find -------------------------------
-# En Debian los binarios son batcat / fdfind; en macOS son bat / fd.
+# En Debian los binarios son batcat / fdfind.
 # cat → bat con syntax highlight, SIN números ni pager (se comporta como cat).
 if command -v batcat >/dev/null; then
   alias bat='batcat'
@@ -13,9 +13,6 @@ if command -v batcat >/dev/null; then
   # (-R respeta colores ANSI, -F sale solo si cabe en una pantalla). Sin recursión:
   # bat lanza el BINARIO `less`, no el alias (los alias no aplican a subprocesos).
   alias less='batcat --style=numbers --paging=always --pager="less -RF"'
-elif command -v bat >/dev/null; then
-  alias cat='bat --style=plain --paging=never'
-  alias less='bat --style=numbers --paging=always --pager="less -RF"'
 fi
 command -v fdfind >/dev/null && alias fd='fdfind'
 # Same Gruvbox as nvim, herdr and VS Code

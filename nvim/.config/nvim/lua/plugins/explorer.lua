@@ -24,6 +24,7 @@ return {
       update_focused_file = { enable = true },
       diagnostics = { enable = true, show_on_dirs = true },
       filters = {
+        git_ignored = false,
         custom = { "^\\.git$", "__pycache__", "\\.pytest_cache", "\\.mypy_cache", "\\.ruff_cache" },
       },
       filesystem_watchers = {
