@@ -6,7 +6,6 @@ return {
     dependencies = {
       { "williamboman/mason.nvim", opts = {} },
       "williamboman/mason-lspconfig.nvim",
-      "hrsh7th/cmp-nvim-lsp", -- para anunciar las capacidades de completado
     },
     config = function()
       -- Servidores a instalar automáticamente (acordes a tu stack en packages.txt).
@@ -47,9 +46,6 @@ return {
         end
       end)
 
-      -- Capacidades extendidas por nvim-cmp
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
-
       -- Ajuste para lua_ls: que reconozca el global `vim` y no se queje
       vim.lsp.config("lua_ls", {
         settings = {
@@ -71,9 +67,6 @@ return {
       vim.lsp.config("pyright", {
         settings = { pyright = { disableOrganizeImports = true } },
       })
-
-      -- Capacidades por defecto para todos los servidores
-      vim.lsp.config("*", { capabilities = capabilities })
 
       -- Diagnósticos: signos en la columna y virtual text discreto
       vim.diagnostic.config({
@@ -97,6 +90,10 @@ return {
           end
           if client and client.name == "ruff" then
             client.server_capabilities.hoverProvider = false -- pyright's hover is the useful one
+          end
+          -- Expands snippets and adds imports when a completion item is accepted
+          if client and client:supports_method("textDocument/completion") then
+            vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
           end
 
           local function m(keys, fn, desc)

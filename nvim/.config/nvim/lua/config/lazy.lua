@@ -17,6 +17,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   spec = { { import = "plugins" } }, -- carga todo lua/plugins/*.lua
   install = { colorscheme = { "gruvbox" } },
+  rocks = { enabled = false }, -- ningún plugin usa luarocks
   checker = { enabled = false }, -- sin chequeo automático de updates (reproducible vía lockfile)
   change_detection = { notify = false },
 })

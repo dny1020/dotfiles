@@ -47,22 +47,6 @@ return {
     },
   },
 
-  -- Top bar inside each file: path > class > function (VS Code breadcrumbs), clickable
-  {
-    "Bekaboo/dropbar.nvim",
-    event = { "BufReadPost", "BufNewFile" },
-    dependencies = { "nvim-tree/nvim-web-devicons" },
-    keys = {
-      {
-        "<leader>;",
-        function()
-          require("dropbar.api").pick()
-        end,
-        desc = "Breadcrumbs: pick",
-      },
-    },
-  },
-
   -- Signos de git en la columna lateral (+ ~ -) y acciones de hunk
   {
     "lewis6991/gitsigns.nvim",

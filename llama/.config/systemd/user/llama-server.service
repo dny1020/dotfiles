@@ -4,8 +4,8 @@ After=network.target
 
 [Service]
 Type=simple
-# Servidor unico: FIM/autocompletado (nvim minuet, llama-vscode) y chat/acciones
-# (gen.nvim, helpers de zsh, apps locales de prueba). Qwen2.5-Coder-1.5B hace FIM
+# Servidor unico: FIM/autocompletado (llama-vscode) y chat/acciones
+# (helpers de zsh, apps locales de prueba). Qwen2.5-Coder-1.5B hace FIM
 # nativo y sirve de instruct decente; se cambio desde el 7B por RAM/velocidad
 # en este WSL de 20GB (el 7B iba a ~3-4 tok/s y era pesado en memoria).
 # -fa on + --cache-reuse: las extensiones reenvian el mismo contexto (ring) en

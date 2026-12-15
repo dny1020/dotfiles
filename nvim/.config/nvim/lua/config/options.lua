@@ -4,6 +4,20 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- Windows tools on PATH (/mnt/c/...) make every executable lookup slow under WSL:
+-- bashls indexes the whole PATH on startup and took ~30 s to answer.
+vim.env.PATH = table.concat(
+  vim.tbl_filter(function(dir)
+    return not vim.startswith(dir, "/mnt/")
+  end, vim.split(vim.env.PATH, ":")),
+  ":"
+)
+
+-- No plugin uses these providers; probing for them slows down startup
+for _, provider in ipairs({ "python3", "node", "perl", "ruby" }) do
+  vim.g["loaded_" .. provider .. "_provider"] = 0
+end
+
 local opt = vim.opt
 
 -- Apariencia
@@ -46,8 +60,12 @@ opt.hlsearch = true -- (incsearch ya es por defecto)
 opt.autoread = true
 opt.undofile = true -- undo persistente (Neovim usa ~/.local/state/nvim/undo y lo crea solo)
 
--- Completado (lo gestiona nvim-cmp)
-opt.completeopt = { "menu", "menuone", "noselect" }
+-- Completado nativo: LSP ("o"), buffer actual, ventanas y buffers abiertos.
+-- Rutas de archivo: <C-x><C-f>. Atajos del menú en keymaps.lua.
+opt.autocomplete = true
+opt.complete = { "o", ".", "w", "b" }
+opt.completeopt = { "menu", "menuone", "noselect", "popup" }
+opt.pumheight = 12
 
 -- Ripgrep para :grep
 if vim.fn.executable("rg") == 1 then
@@ -59,6 +77,9 @@ end
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("trim_trailing_whitespace", { clear = true }),
   callback = function(args)
+    if not vim.bo[args.buf].modifiable then
+      return
+    end
     local view = vim.fn.winsaveview()
     vim.api.nvim_buf_call(args.buf, function()
       vim.cmd([[%s/\s\+$//e]])
@@ -87,7 +108,10 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeav
 vim.api.nvim_create_autocmd("FileChangedShellPost", {
   group = vim.api.nvim_create_augroup("notify_external_changes", { clear = true }),
   callback = function(args)
-    vim.notify("Reloaded (changed on disk): " .. vim.fn.fnamemodify(args.file, ":."), vim.log.levels.WARN)
+    -- Also fires, with nothing reloaded, when the file is deleted or the W12 prompt keeps the local version
+    if vim.fn.filereadable(args.file) == 1 and not vim.bo[args.buf].modified then
+      vim.notify("Reloaded (changed on disk): " .. vim.fn.fnamemodify(args.file, ":."), vim.log.levels.WARN)
+    end
   end,
 })
 

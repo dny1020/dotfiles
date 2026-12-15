@@ -58,8 +58,8 @@ modelos ni activa el servidor automáticamente.
 systemctl --user enable --now llama-server
 ```
 
-El servicio usa el puerto 8082 para autocompletado y chat en Neovim y los
-atajos `ai`, `explain`, `cmd`, `why` y `gitai` en zsh. Escucha en `127.0.0.1`;
+El servicio usa el puerto 8082 para los atajos `ai`, `explain`, `cmd`, `why` y
+`gitai` en zsh. Escucha en `127.0.0.1`;
 si WSL necesita acceso por la IP de la VM, configura `LLAMA_BIND=0.0.0.0` en
 `~/.config/llama-server.env`. Los clientes admiten `LLAMA_HOST`; los atajos
 usan `AI_MODEL`. Los comandos generados quedan en el prompt para revisarlos.

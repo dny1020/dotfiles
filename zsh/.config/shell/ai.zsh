@@ -1,8 +1,8 @@
 # ~/.config/shell/ai.zsh
 # Copiloto local con llama.cpp. Son funciones (coste de arranque ~0).
 # Un solo servidor: qwen2.5-coder-1.5b-instruct (puerto 8082). Hace FIM nativo
-# (nvim minuet, llama-vscode) y de instruct para los shortcuts de shell
-# (ai/cmd/why/gitai), gen.nvim y apps locales de prueba.
+# (llama-vscode) y de instruct para los shortcuts de shell (ai/cmd/why/gitai)
+# y apps locales de prueba.
 # Cambia con export AI_MODEL=otro-modelo o export LLAMA_HOST=otro-puerto.
 # (Versionado en el repo dotfiles; sourceado desde ~/.zshrc.)
 
