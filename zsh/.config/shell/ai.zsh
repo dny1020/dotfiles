@@ -100,10 +100,16 @@ if [[ -x "$HOME/llama.cpp/build/bin/llama-server" ]] || curl -s --max-time 3 "$L
   bindkey '^Xa' _ai_prompt_to_cmd
 
   # --- why: analiza por qué falló el último comando ---------------------------
+  #     Sin el mensaje de error el modelo adivina la causa; pásalo siempre que puedas:
+  #     why "<error>"   o   why -   (pegar el error y terminar con Ctrl+D)
   why() {
-    local code=${__AI_LAST_STATUS:-$?}
+    local code=${__AI_LAST_STATUS:-$?} error="$*" salida=""
     [[ -z "$__AI_PREV_CMD" ]] && { echo "No hay comando previo que analizar."; return 1; }
-    _ai "Comando falló (exit $code): $__AI_PREV_CMD. En 1-2 líneas de prosa (sin listas), causa y solución:" 0.3 120
+    [[ "$error" == "-" ]] && error=$(cat)
+    # Solo el final: ahí suele estar la causa, y en CPU leer más tarda demasiado.
+    (( ${#error} > 1500 )) && error=${error[-1500,-1]}
+    [[ -n "$error" ]] && salida=$'\n'"Salida de error:"$'\n'"$error"$'\n'
+    _ai "Comando falló (exit $code): $__AI_PREV_CMD.$salida En 1-2 líneas de prosa (sin listas), causa y solución:" 0.3 120
   }
 
   # --- gitai: mensaje de commit (Conventional Commits, en inglés) desde el diff
