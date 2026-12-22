@@ -1,6 +1,6 @@
 ---
 name: iac-expert
-description: Infrastructure as Code for the self-hosted homelab: Ansible, Docker Compose, WireGuard, Certbot, systemd on Raspberry Pi/ARM. Spawn for provisioning, configuration management, secrets handling, or rebuilding the host from scratch. AWS/Terraform goes to `terraform-deploy`, CI/CD to `devops`.
+description: "Infrastructure as Code for the self-hosted homelab: Ansible, Docker Compose, WireGuard, Certbot, systemd on Raspberry Pi/ARM. Spawn for provisioning, configuration management, secrets handling, or rebuilding the host from scratch."
 model: opus
 ---
 

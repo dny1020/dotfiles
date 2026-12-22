@@ -7,7 +7,6 @@
 
 1. Roles: VoIP/Telephony, AI/Voicebot, Backend y DevOps/SRE.
 2. Lenguajes: Python (principal); Go, JS/TS para componentes pequeños; Bash para scripting.
-3. Responder en el idioma en que escribo.
 
 # Environment
 
@@ -46,12 +45,3 @@
 3. Si la pregunta es sobre un proyecto, servicio o página concreta: también `get_linked_knowledge` sobre su página; los wikilinks llevan a runbooks, decisiones e incidentes que la búsqueda de texto no encuentra.
 4. Tras un fix o decisión no obvia, ofrecer registrarlo con `upsert_page_section` en su página; escribir solo si digo que sí. Después, `suggest_links` y añadir los `[[links]]` que encajen.
 5. Nunca escribir secretos, tokens ni IPs de servicios privados en doction.
-
-# Agents
-
-1. `voip`: SIP, Kamailio, Asterisk, Genesys, LiveKit/WebRTC, ICE/STUN/TURN, media-plane.
-2. `iac-expert`: Ansible, Docker Compose, homelab/RPi.
-3. `ai`: LLM pipelines, RAG, prompt engineering.
-4. `graph-ml`: knowledge graphs, NLP, embeddings, pgvector.
-5. `architect`: diseño, trade-offs, control de complejidad.
-6. Skills: AWS/Terraform → `terraform-deploy`; backend → `build-backend` (obligatorio, no agente).

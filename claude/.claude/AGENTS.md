@@ -9,7 +9,7 @@
 
 ## Código
 - Usar español para nombres de variables y funciones.
-- Crear clases solo cuando aporten una ventaja clara.
+- Usar funciones por defecto. Crear una clase solo si hay estado compartido entre varias operaciones o si el framework la exige (Pydantic, SQLAlchemy). Nunca clases con un solo método ni jerarquías «por si acaso».
 - Preferir funciones pequeñas con responsabilidades claras.
 - Evitar comentarios redundantes y docstrings extensos.
 - No añadir dependencias sin necesidad justificada.
