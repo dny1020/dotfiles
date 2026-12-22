@@ -1,5 +1,5 @@
--- File tree pinned to the left, like the VS Code explorer. Opens at startup,
--- follows the current file and closes with the last editor window.
+-- File tree pinned to the left, like the VS Code explorer. Opens at startup on
+-- `nvim` or `nvim <dir>`, follows the current file and closes with the last editor window.
 return {
   "nvim-tree/nvim-tree.lua",
   dependencies = { "nvim-tree/nvim-web-devicons" },
@@ -38,30 +38,17 @@ return {
     vim.api.nvim_create_autocmd("VimEnter", {
       group = vim.api.nvim_create_augroup("nvim_tree_startup", { clear = true }),
       callback = function(data)
-        local ft = vim.bo[data.buf].filetype
-        if vim.o.diff or ft == "gitcommit" or ft == "gitrebase" or vim.bo[data.buf].buftype ~= "" then
-          return
-        end
-        -- nvim as $EDITOR: Claude Code / Codex prompt drafts (Ctrl+G) live in the
-        -- temp dir, `git add -e` and friends under .git/
-        local tmp = vim.env.TMPDIR or "/tmp"
-        if
-          vim.startswith(data.file, tmp)
-          or vim.startswith(data.file, "/tmp/")
-          or data.file:find("/.git/", 1, true)
-        then
-          return
-        end
         local is_dir = vim.fn.isdirectory(data.file) == 1
+        -- Only for `nvim` and `nvim <dir>`: opening a file leaves the tree closed
+        if (data.file ~= "" and not is_dir) or vim.bo[data.buf].buftype ~= "" then
+          return
+        end
         if is_dir then
           vim.cmd.enew()
           vim.cmd.bwipeout(data.buf)
           vim.cmd.cd(data.file)
         end
         api.tree.open()
-        if not is_dir and data.file ~= "" then
-          vim.cmd.wincmd("p") -- started on a file: keep the cursor there
-        end
       end,
     })
 
@@ -69,6 +56,9 @@ return {
     vim.api.nvim_create_autocmd("QuitPre", {
       group = vim.api.nvim_create_augroup("nvim_tree_autoclose", { clear = true }),
       callback = function()
+        if vim.bo.filetype == "NvimTree" then
+          return
+        end
         local editors = 0
         for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
           local buf = vim.api.nvim_win_get_buf(win)
