@@ -45,6 +45,7 @@ puntuales con `git cherry-pick <commit>` para evitar mezclar ajustes de equipos.
 |---|---|---|
 | `zsh`, `tmux`, `herdr` | Shell y multiplexores; herdr arranca si está disponible | Ambos |
 | `nvim` | Editor, LSP, búsqueda, formato y autocompletado | Ambos |
+| `fresh` | Editor alternativo en prueba (el binario se instala aparte) | Ambos |
 | `claude` | Instrucciones, agentes, skills y settings de Claude Code | Ambos |
 | `llama` | Servicio de usuario `llama-server` | Ambos |
 | `tealdeer`, `scripts` | tldr y comando `verify` | Ambos |

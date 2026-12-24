@@ -41,6 +41,8 @@ export VISUAL=nvim
 export PAGER=less
 
 # PATH personal
+# Fresh reutiliza los language servers de mason; al final para no tapar los del sistema
+export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
 [[ -d "$HOME/.npm-global/bin" ]] && export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Alias

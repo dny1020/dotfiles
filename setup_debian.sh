@@ -112,11 +112,13 @@ step "Aplicando dotfiles con stow"
 mkdir -p "$BACKUP_DIR"
 chown "$REAL_USER":"$REAL_USER" "$BACKUP_DIR"
 backup_target ".config/nvim"
+backup_target ".config/fresh/config.json"
 backup_target ".zshrc"
 if [[ "$DOTFILES_ENV" == debian_nativo ]]; then
   backup_target ".config/gtk-3.0/settings.ini"
 fi
 as_user mkdir -p "$REAL_HOME/.config/tealdeer"      # solo enlaza config.toml; el cache vive en ~/.cache
+as_user mkdir -p "$REAL_HOME/.config/fresh"          # solo enlaza config.json; plugins y temas fuera del repo
 as_user mkdir -p "$REAL_HOME/.claude"               # solo enlaza agents/skills/AGENTS.md/CLAUDE.md; credenciales/sesiones/cache fuera del repo
 # Repara enlaces del servicio si su paquete cambió de ubicación.
 for unit in "$REAL_HOME/.config/systemd/user/llama-server.service" \

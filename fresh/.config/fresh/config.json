@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "theme": "gruvbox",
+  "check_for_updates": false,
+  "editor": {
+    "completion_popup_auto_show": true,
+    "trim_trailing_whitespace_on_save": true
+  },
+  "languages": {
+    "python": {
+      "format_on_save": true,
+      "formatter": {
+        "command": "ruff",
+        "args": [
+          "check",
+          "--fix-only",
+          "--quiet",
+          "--stdin-filename",
+          "'$FILE'",
+          "-",
+          "|",
+          "ruff",
+          "check",
+          "--select",
+          "I",
+          "--fix-only",
+          "--quiet",
+          "--stdin-filename",
+          "'$FILE'",
+          "-",
+          "|",
+          "ruff",
+          "format",
+          "--quiet",
+          "--stdin-filename",
+          "'$FILE'",
+          "-"
+        ],
+        "stdin": true,
+        "timeout_ms": 10000
+      }
+    }
+  },
+  "lsp": {
+    "bash": {
+      "auto_start": true
+    },
+    "go": {
+      "auto_start": true
+    },
+    "javascript": {
+      "auto_start": true
+    },
+    "typescript": {
+      "auto_start": true
+    },
+    "yaml": {
+      "auto_start": true
+    },
+    "json": {
+      "auto_start": true
+    },
+    "jsonc": {
+      "auto_start": true
+    },
+    "toml": {
+      "auto_start": true
+    },
+    "lua": {
+      "auto_start": true
+    },
+    "terraform": {
+      "auto_start": true
+    },
+    "html": {
+      "auto_start": true
+    },
+    "css": {
+      "auto_start": true
+    },
+    "php": {
+      "command": "intelephense",
+      "args": [
+        "--stdio"
+      ],
+      "auto_start": true
+    },
+    "python": [
+      {
+        "command": "pyright-langserver",
+        "args": [
+          "--stdio"
+        ],
+        "auto_start": true,
+        "root_markers": [
+          "pyproject.toml",
+          "pyrightconfig.json",
+          ".git"
+        ]
+      },
+      {
+        "command": "ruff",
+        "args": [
+          "server"
+        ],
+        "auto_start": true,
+        "root_markers": [
+          "pyproject.toml",
+          "ruff.toml",
+          ".git"
+        ],
+        "only_features": [
+          "diagnostics",
+          "code_action"
+        ]
+      }
+    ]
+  }
+}
