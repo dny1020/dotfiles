@@ -9,21 +9,8 @@
   },
   "model": "sonnet",
   "disableClaudeAiConnectors": true,
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "jq -r --arg h \"$(hostname -s)\" '\"\\($h)/\\(.cwd | split(\"/\") | last): \\(.message)\"' | curl -s -m 5 -H 'Title: Claude Code' -H 'Tags: robot' -d @- \"https://ntfy.sh/$(tr -d '\\n' < ~/.config/claude-ntfy-topic)\" >/dev/null"
-          }
-        ]
-      }
-    ]
-  },
   "enabledPlugins": {
-    "genesys-cloud-architect@makingchatbots-genesys-cloud-plugins": true,
-    "ponytail@ponytail": false
+    "genesys-cloud-architect@makingchatbots-genesys-cloud-plugins": true
   },
   "extraKnownMarketplaces": {
     "makingchatbots-genesys-cloud-plugins": {
@@ -31,19 +18,41 @@
         "source": "github",
         "repo": "MakingChatbots/genesys-cloud-plugins"
       }
-    },
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
     }
   },
   "language": "Español",
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
     }
   },
   "awaySummaryEnabled": false,
@@ -89,5 +98,9 @@
       "**Org-specific CLIs**: `uv` (Python env/package manager — never `pip install`/`poetry`), `openspec` (planning workflow CLI), `graphify`"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "env": {
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1"
+  }
 }
