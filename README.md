@@ -48,7 +48,7 @@ puntuales con `git cherry-pick <commit>` para evitar mezclar ajustes de equipos.
 | `fresh` | Editor alternativo en prueba (el binario se instala aparte) | Ambos |
 | `claude` | Instrucciones, agentes, skills y settings de Claude Code | Ambos |
 | `llama` | Servicio de usuario `llama-server` | Ambos |
-| `tealdeer`, `scripts` | tldr y comando `verify` | Ambos |
+| `tealdeer` | tldr | Ambos |
 | `alacritty`, `i3`, `autorandr` | Terminal, gestor de ventanas y monitores | Nativo |
 | `dunst`, `rofi`, `picom`, `gtk`, `xresources` | Notificaciones, launcher y apariencia Gruvbox | Nativo |
 | `pipewire`, `redshift`, `libinput-gestures` | Audio, luz nocturna y gestos | Nativo |
@@ -100,7 +100,10 @@ Los archivos reales que el instalador necesita reemplazar se guardan en
 ## Comprobaciones
 
 ```bash
-bash scripts/.local/bin/verify
+bash tests/setup_environment_test.sh
+bash -n setup_debian.sh setup_environment.sh
+zsh -n zsh/.zshrc
+git diff --check
 ```
 
 Valida la sintaxis de shell, la selección de entorno y paquetes, y el formato

@@ -21,6 +21,6 @@
 
 ## Verificación
 - Añadir o actualizar pruebas cuando corresponda.
-- Ejecutar las pruebas y validaciones pertinentes: `verify` en la raíz del proyecto (en Python: `ruff check`, `ruff format --check`, `pytest`).
+- Ejecutar las pruebas y validaciones pertinentes: en Python, `ruff check`, `ruff format --check` y `pytest`.
 - No afirmar que algo funciona sin haberlo verificado.
 - Informar brevemente los cambios y las verificaciones realizadas.

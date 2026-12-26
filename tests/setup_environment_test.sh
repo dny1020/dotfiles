@@ -16,7 +16,7 @@ for kernel in '6.6.87.2-microsoft-standard-WSL2' '4.4.0-Microsoft'; do
   for pkg in i3 autorandr alacritty dunst rofi picom gtk pipewire redshift libinput-gestures templates bin xresources; do
     [[ " ${STOW_PACKAGES[*]} " != *" $pkg "* ]]
   done
-  for pkg in nvim zsh claude scripts; do
+  for pkg in nvim zsh claude; do
     [[ " ${STOW_PACKAGES[*]} " == *" $pkg "* ]]
   done
   for pkg in "${STOW_PACKAGES[@]}"; do

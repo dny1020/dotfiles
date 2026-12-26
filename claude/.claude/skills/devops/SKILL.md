@@ -8,7 +8,7 @@ Write or review the pipeline, Dockerfile, or deploy workflow against this checkl
 
 ## CI/CD (Gitea Actions / GitHub Actions)
 - Stages: build → test → deploy; deploy declares `needs: [test]`.
-- The test stage runs `verify` (or the same commands in the same order) — CI and the local machine never disagree about what passing means.
+- The test stage runs the same commands as local development, in the same order — CI and the local machine never disagree about what passing means.
 - Pin actions to a semver tag or SHA — never `@main` or `@latest`.
 - Secrets come from the CI secret store (`${{ secrets.NAME }}`), never hardcoded.
 - Cache dependencies (uv, npm) when the build is slow enough to matter.
