@@ -40,6 +40,7 @@ usa `git cherry-pick <commit>`.
 | `zsh`, `tmux`, `herdr` | Shell y multiplexores; herdr arranca si está disponible |
 | `nvim` | Editor, LSP, búsqueda, formato y autocompletado |
 | `claude` | Instrucciones, agentes, skills y settings de Claude Code |
+| `codex` | Las mismas instrucciones globales (`AGENTS.md`) para Codex |
 | `llama` | Servicio de usuario `llama-server` |
 | `tealdeer`, `scripts` | tldr y comando `verify` |
 
