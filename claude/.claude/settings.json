@@ -1,5 +1,9 @@
 {
   "syncClaudeAiSkills": false,
+  "env": {
+    "DISABLE_ERROR_REPORTING": "1",
+    "DISABLE_FEEDBACK_COMMAND": "1"
+  },
   "permissions": {
     "allow": [
       "Edit(~/.claude/skills/**)",
@@ -7,10 +11,11 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
   "disableClaudeAiConnectors": true,
   "enabledPlugins": {
-    "genesys-cloud-architect@makingchatbots-genesys-cloud-plugins": true
+    "genesys-cloud-architect@makingchatbots-genesys-cloud-plugins": true,
+    "frontend-design@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "makingchatbots-genesys-cloud-plugins": {
@@ -98,9 +103,5 @@
       "**Org-specific CLIs**: `uv` (Python env/package manager — never `pip install`/`poetry`), `openspec` (planning workflow CLI), `graphify`"
     ]
   },
-  "voiceEnabled": true,
-  "env": {
-    "DISABLE_ERROR_REPORTING": "1",
-    "DISABLE_FEEDBACK_COMMAND": "1"
-  }
+  "voiceEnabled": true
 }
