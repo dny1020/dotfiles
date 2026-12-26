@@ -47,6 +47,7 @@ puntuales con `git cherry-pick <commit>` para evitar mezclar ajustes de equipos.
 | `nvim` | Editor, LSP, búsqueda, formato y autocompletado | Ambos |
 | `fresh` | Editor alternativo en prueba (el binario se instala aparte) | Ambos |
 | `claude` | Instrucciones, agentes, skills y settings de Claude Code | Ambos |
+| `codex` | Las mismas instrucciones globales (`AGENTS.md`) para Codex | Ambos |
 | `llama` | Servicio de usuario `llama-server` | Ambos |
 | `tealdeer` | tldr | Ambos |
 | `alacritty`, `i3`, `autorandr` | Terminal, gestor de ventanas y monitores | Nativo |

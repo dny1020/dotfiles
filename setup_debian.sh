@@ -120,6 +120,7 @@ fi
 as_user mkdir -p "$REAL_HOME/.config/tealdeer"      # solo enlaza config.toml; el cache vive en ~/.cache
 as_user mkdir -p "$REAL_HOME/.config/fresh"          # solo enlaza config.json; plugins y temas fuera del repo
 as_user mkdir -p "$REAL_HOME/.claude"               # solo enlaza agents/skills/AGENTS.md/CLAUDE.md; credenciales/sesiones/cache fuera del repo
+as_user mkdir -p "$REAL_HOME/.codex"                # solo enlaza AGENTS.md; config.toml y sesiones fuera del repo
 # Repara enlaces del servicio si su paquete cambió de ubicación.
 for unit in "$REAL_HOME/.config/systemd/user/llama-server.service" \
             "$REAL_HOME/.config/systemd/user/default.target.wants/llama-server.service"; do
