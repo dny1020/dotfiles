@@ -528,8 +528,8 @@ Delivery guarantees: at-least-once with retry (3 attempts, exponential backoff).
 ### Why Kamailio as registrar, not Asterisk?
 Asterisk's chan_pjsip WebSocket registration is fragile under load and requires TLS setup complexity. Kamailio is a purpose-built SIP proxy with robust WebSocket support, NAT handling, and anti-flood (pike). Separating registration from media processing also allows scaling each independently.
 
-### Why psycopg2 sync + run_in_executor, not async SQLAlchemy?
-The project uses Asterisk Realtime (ODBC via pgBouncer) which is inherently synchronous. Using the same psycopg2 pool for both API and ODBC-adjacent operations keeps the connection management consistent. Async SQLAlchemy adds complexity without benefit when pgBouncer transaction mode handles the concurrency.
+### Why async SQLAlchemy in the API, when Asterisk Realtime uses ODBC?
+Asterisk's ODBC connections live in the Asterisk process, so they put no constraint on the API's driver: both only share PostgreSQL through pgBouncer. The API spends its time waiting on the database, Redis, ARI and WebSockets, and async SQLAlchemy (asyncpg) handles that on the FastAPI event loop without tying up a thread per query. pgBouncer in transaction mode limits server connections but does not make a blocking driver safe inside `async def`. Transaction mode also constrains prepared statements and session state; see the `postgresql-redis-expert` skill. Standalone synchronous scripts, such as an AGI, can still use psycopg.
 
 ### Why Redis pub/sub for WebSocket events instead of polling?
 Contact center supervisors need sub-second latency for agent state changes. Polling at 1s intervals across 50 agents × 5 supervisors = 250 requests/second to the API. Redis pub/sub pushes events once per change, zero polling overhead.

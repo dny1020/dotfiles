@@ -229,8 +229,9 @@ server_check_query = SELECT 1
 
 engine = create_async_engine(
     dsn,
-    # Disable prepared statements — incompatible with pgBouncer transaction mode
-    connect_args={"prepared_statement_cache_size": 0},
+    # Two separate caches: asyncpg's and SQLAlchemy's. Disable both, or named
+    # statements fail when a transaction lands on another server connection.
+    connect_args={"statement_cache_size": 0, "prepared_statement_cache_size": 0},
     pool_pre_ping=True,
     # SQLAlchemy's own pool ON TOP of pgBouncer — keep small
     pool_size=5,
@@ -298,7 +299,7 @@ backend pgsql_replica
 | Active call state | `HASH` (key=call_id) | Yes — failsafe TTL |
 | Pub/sub for ARI events → frontend | `PUBLISH/SUBSCRIBE` | N/A |
 | Rate limiting | `INCR` + `EXPIRE` | Yes |
-| Distributed lock (AMI reload) | `SET NX PX` | Yes — short (5–10s) |
+| Distributed lock (AMI reload) | `redis.lock()` (`SET NX PX` + owner token) | Yes — longer than the protected operation |
 | Queue metrics (live counters) | `INCR` / `HINCRBY` | No (reset on shift) |
 
 ### Key Naming Convention
@@ -344,14 +345,16 @@ async def update_extension(redis: Redis, db: AsyncSession, ext_id: str, payload:
 ```python
 async def with_pjsip_reload_lock(redis: Redis, ami: AmiClient):
     """Ensure only one PJSIP reload runs at a time across API nodes."""
-    lock_key = "cc:lock:pjsip_reload"
-    acquired = await redis.set(lock_key, "1", nx=True, px=5000)  # 5s TTL
-    if not acquired:
+    # redis-py stores a unique token and releases only its own lock (Lua).
+    # A plain DELETE could remove the lock another node took after ours expired.
+    lock = redis.lock("cc:lock:pjsip_reload", timeout=30, blocking=False)
+    if not await lock.acquire():
         raise ConflictError("PJSIP reload already in progress")
     try:
-        await ami.pjsip_reload()
+        async with asyncio.timeout(20):  # shorter than the lock TTL
+            await ami.pjsip_reload()
     finally:
-        await redis.delete(lock_key)
+        await lock.release()
 ```
 
 ### Pub/Sub for Real-time Events
@@ -373,7 +376,7 @@ async def subscribe_call_events(redis: Redis, websocket: WebSocket):
 ### Redis Sentinel (HA)
 
 ```python
-# aioredis with Sentinel
+# redis-py (redis.asyncio) with Sentinel
 from redis.asyncio.sentinel import Sentinel
 
 sentinel = Sentinel(
@@ -449,7 +452,7 @@ redis-cli INFO stats | grep -E "connected_clients|used_memory_human|keyspace_hit
 
 ### pgBouncer
 - [ ] `transaction` pool mode
-- [ ] `prepared_statement_cache_size=0` in SQLAlchemy
+- [ ] `statement_cache_size=0` (asyncpg) and `prepared_statement_cache_size=0` (SQLAlchemy)
 - [ ] `server_check_query` configured
 - [ ] Pointing to HAProxy (not directly to PG primary)
 - [ ] `max_client_conn` set based on expected concurrent API connections
