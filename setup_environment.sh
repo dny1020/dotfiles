@@ -8,7 +8,7 @@ select_environment() {
   fi
 
   PACKAGE_LISTS=("$repo_dir/packages.txt")
-  STOW_PACKAGES=(nvim zsh tmux herdr llama tealdeer claude codex scripts)
+  STOW_PACKAGES=(nvim zsh herdr llama tealdeer claude codex scripts)
   if [[ "${3:-false}" == true ]]; then
     PACKAGE_LISTS+=("$repo_dir/packages_extras.txt")
   fi

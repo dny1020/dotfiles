@@ -95,7 +95,7 @@ if [[ -x "$HOME/llama.cpp/build/bin/llama-server" ]] || curl -s --max-time 3 "$L
   }
   zle -N _ai_prompt_to_cmd
   bindkey '^X^A' _ai_prompt_to_cmd
-  # Variante para DENTRO de tmux: su prefijo es Ctrl+A y se traga el segundo
+  # Variante para DENTRO de herdr: su prefijo es Ctrl+A y se traga el segundo
   # golpe de ^X^A. Ctrl+X y luego la letra `a` (sin Ctrl) pasa limpio siempre.
   bindkey '^Xa' _ai_prompt_to_cmd
 

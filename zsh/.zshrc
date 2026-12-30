@@ -5,11 +5,11 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # ── Arrancar herdr automáticamente al abrir la terminal ──────────────────────
 # Se adjunta a su sesión persistente o la crea. Guardas: solo en shell
-# interactiva, si no estamos ya dentro de herdr/tmux, si no es una terminal
+# interactiva, si no estamos ya dentro de herdr, si no es una terminal
 # "tonta" (TTY de rescate/dumb) ni el shell integrado de un editor.
 # Para desactivarlo, comenta este bloque.
 if command -v herdr >/dev/null \
-   && [[ $- == *i* ]] && [[ -z "$HERDR_ENV$TMUX" ]] \
+   && [[ $- == *i* ]] && [[ -z "$HERDR_ENV" ]] \
    && [[ "$TERM" != dumb && "$TERM" != linux ]] \
    && [[ -z "$VSCODE_INJECTION$INSIDE_EMACS$CLAUDECODE" ]]; then
   exec herdr
@@ -31,7 +31,7 @@ SAVEHIST=50000
 
 setopt HIST_IGNORE_ALL_DUPS
 setopt SHARE_HISTORY
-# Bloqueo fcntl al escribir el historial: con muchos paneles de tmux guardando
+# Bloqueo fcntl al escribir el historial: con muchos paneles de herdr guardando
 # a la vez, el método por defecto puede pisarse y perder entradas.
 setopt HIST_FCNTL_LOCK
 
