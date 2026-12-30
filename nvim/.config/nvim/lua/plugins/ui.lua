@@ -1,13 +1,11 @@
--- Estetica: Gruvbox dark hard, el mismo #1d2021 que VS Code.
+-- Estética: Dracula, sin iconos de ficheros ni carpetas.
 return {
   {
-    "ellisonleao/gruvbox.nvim",
+    "Mofiqul/dracula.nvim",
     lazy = false,
     priority = 1000,
     config = function()
-      require("gruvbox").setup({ contrast = "hard" })
-      vim.o.background = "dark"
-      vim.cmd.colorscheme("gruvbox")
+      vim.cmd.colorscheme("dracula")
     end,
   },
 
@@ -15,10 +13,9 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     event = "VeryLazy",
-    dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
       options = {
-        theme = "gruvbox",
+        theme = "dracula-nvim",
         globalstatus = true,
         component_separators = "",
         section_separators = "",
@@ -28,6 +25,14 @@ return {
         lualine_b = { "branch", "diff" },
         lualine_c = { { "filename", path = 1, symbols = { modified = " ●", readonly = " " } } },
         lualine_x = {
+          {
+            function()
+              return "󰚩 IA pensando…"
+            end,
+            cond = function()
+              return vim.g.ia_pidiendo == true and not vim.fn["llama#is_fim_hint_shown"]()
+            end,
+          },
           "diagnostics",
           {
             function()
@@ -38,7 +43,7 @@ return {
               return table.concat(names, " ")
             end,
           },
-          "filetype",
+          { "filetype", icons_enabled = false },
         },
         lualine_y = { "progress" },
         lualine_z = { "location" },
@@ -72,6 +77,17 @@ return {
         m("n", "<leader>gt", gs.toggle_current_line_blame, "toggle inline blame")
         m("n", "<leader>gd", gs.diffthis, "diff against index")
       end,
+    },
+  },
+
+  -- Guías de indentación, con el bloque actual resaltado
+  {
+    "lukas-reineke/indent-blankline.nvim",
+    main = "ibl",
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {
+      indent = { char = "│" },
+      scope = { show_start = false, show_end = false },
     },
   },
 

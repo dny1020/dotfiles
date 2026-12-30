@@ -2,7 +2,6 @@
 -- `nvim` or `nvim <dir>`, follows the current file and closes with the last editor window.
 return {
   "nvim-tree/nvim-tree.lua",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
   lazy = false, -- must take over directory buffers before VimEnter
   keys = {
     { "<leader>e", "<cmd>NvimTreeFocus<CR>", desc = "Explorer: focus" },
@@ -20,6 +19,11 @@ return {
         group_empty = true,
         highlight_git = "name",
         root_folder_label = ":~:s?$?/?", -- top line of the tree: project path
+        add_trailing = true, -- without icons, the slash tells folders from files
+        icons = {
+          show = { file = false, folder = false, git = false },
+          glyphs = { folder = { arrow_closed = "▸", arrow_open = "▾" } },
+        },
       },
       update_focused_file = { enable = true },
       diagnostics = { enable = true, show_on_dirs = true },

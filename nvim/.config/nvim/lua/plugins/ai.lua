@@ -1,17 +1,50 @@
--- Autocompletado con IA local: texto gris en línea servido por llama-server (:8082).
--- El menú sigue siendo del LSP; la sugerencia solo se ve cuando el menú está cerrado.
+-- IA local bajo demanda: <A-i> en modo inserción pide una sugerencia (texto gris) a
+-- llama-server (:8082). <A-y> la acepta entera, <A-l> solo la primera línea; seguir
+-- escribiendo la descarta. El menú del LSP no se toca.
 local servidor = vim.env.LLAMA_HOST or "http://127.0.0.1:8082"
+local estado_al_pedir
+
+local function estado_actual()
+  return { vim.api.nvim_win_get_cursor(0), vim.b.changedtick }
+end
+
+local function descartar()
+  vim.g.ia_pidiendo = false -- aviso en la barra inferior (ui.lua)
+  vim.fn["llama#fim_hide"]()
+end
+
+local function pedir_sugerencia()
+  if vim.fn["llama#is_fim_hint_shown"]() then
+    descartar()
+    return
+  end
+  -- Con el servidor caído la petición lanza un error que pide Enter
+  local resultado = vim.system({ "curl", "-sf", "--max-time", "1", servidor .. "/health" }):wait()
+  if resultado.code ~= 0 then
+    -- schedule: si no, el redibujado de la primera carga del plugin borra el mensaje
+    vim.schedule(function()
+      vim.notify("IA: llama-server no responde en " .. servidor, vim.log.levels.WARN)
+    end)
+    return
+  end
+  require("blink.cmp").hide()
+  estado_al_pedir = estado_actual()
+  vim.g.ia_pidiendo = true
+  require("lualine").refresh()
+  vim.fn["llama#fim_inline"](false, false)
+end
 
 return {
   "ggml-org/llama.vim",
-  event = "InsertEnter",
+  keys = { { "<A-i>", pedir_sugerencia, mode = "i", desc = "IA: pedir sugerencia" } },
   init = function()
     vim.g.llama_config = {
       endpoint_fim = servidor .. "/infill",
-      enable_at_startup = false, -- lo activa config() solo si el servidor responde
-      -- Contexto corto a propósito: en CPU el sufijo se relee en cada pulsación.
-      n_prefix = 32,
-      n_suffix = 8,
+      enable_at_startup = false, -- se activa en config(), al pulsar <A-i> por primera vez
+      auto_fim = false,
+      -- Contexto corto a propósito: en CPU, 32 líneas tardaban 6-8 s y 16 unos 4 s.
+      n_prefix = 16,
+      n_suffix = 4,
       n_predict = 64,
       ring_n_chunks = 0,
       show_info = 0,
@@ -32,28 +65,15 @@ return {
   end,
   config = function()
     vim.api.nvim_set_hl(0, "llama_hl_fim_hint", { link = "Comment" })
-
-    -- Con el servidor caído cada petición lanza un mensaje que, con cmdheight=0,
-    -- pide Enter: se desactiva hasta que vuelva a responder.
-    local activo = false
-    vim.api.nvim_create_autocmd("InsertEnter", {
-      group = vim.api.nvim_create_augroup("llama_si_responde", { clear = true }),
-      callback = function()
-        vim.system(
-          { "curl", "-sf", "--max-time", "1", servidor .. "/health" },
-          {},
-          vim.schedule_wrap(function(resultado)
-            local responde = resultado.code == 0
-            if responde ~= activo then
-              vim.fn[responde and "llama#enable" or "llama#disable"]()
-              activo = responde
-              -- Lo tecleado durante la comprobación no disparó ninguna petición.
-              if responde and vim.startswith(vim.fn.mode(), "i") then
-                vim.fn["llama#fim"](-1, -1, true, {}, true)
-              end
-            end
-          end)
-        )
+    vim.fn["llama#enable"]()
+    -- Sin auto_fim el plugin no retira la sugerencia al escribir
+    vim.api.nvim_create_autocmd({ "CursorMovedI", "InsertLeave" }, {
+      group = vim.api.nvim_create_augroup("ia_descartar", { clear = true }),
+      callback = function(ev)
+        -- Neovim puede lanzar CursorMovedI con retraso, sin que nada haya cambiado
+        if ev.event == "InsertLeave" or not vim.deep_equal(estado_al_pedir, estado_actual()) then
+          descartar()
+        end
       end,
     })
   end,

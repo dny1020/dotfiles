@@ -8,7 +8,6 @@ end
 
 return {
   "ibhagwan/fzf-lua",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
   cmd = "FzfLua",
   keys = {
     { "<leader><space>", pick("files"), desc = "Find files" },
@@ -33,7 +32,7 @@ return {
     { "<leader>gB", pick("git_branches"), desc = "Git: branches" },
   },
   opts = {
-    defaults = { git_icons = false },
+    defaults = { git_icons = false, file_icons = false },
     files = { cwd_prompt = false },
   },
 }

@@ -1,4 +1,6 @@
 -- LSP completo: mason instala los servidores, nvim-lspconfig los configura.
+local binario_venv = require("config.venv")
+
 return {
   {
     "neovim/nvim-lspconfig",
@@ -6,6 +8,7 @@ return {
     dependencies = {
       { "williamboman/mason.nvim", opts = {} },
       "williamboman/mason-lspconfig.nvim",
+      "saghen/blink.cmp", -- antes que los servidores: les anuncia lo que soporta
     },
     config = function()
       -- Servidores a instalar automáticamente (acordes a tu stack en packages.txt).
@@ -63,16 +66,55 @@ return {
         },
       })
 
-      -- ruff owns imports and lint; pyright only does types
+      -- ruff owns imports and lint; pyright only does completion, navigation and types.
+      -- typeCheckingMode "off" como Pylance en VS Code; un proyecto puede subirlo en su pyproject.
+      -- pyright no busca el .venv por su cuenta: sin él no conoce las librerías del proyecto
       vim.lsp.config("pyright", {
-        settings = { pyright = { disableOrganizeImports = true } },
+        settings = {
+          pyright = { disableOrganizeImports = true },
+          python = { analysis = { typeCheckingMode = "off" } },
+        },
+        on_init = function(client)
+          local python = binario_venv("python", client.root_dir)
+          if python then
+            client.settings = vim.tbl_deep_extend("force", client.settings, { python = { pythonPath = python } })
+          end
+        end,
       })
 
-      -- Diagnósticos: signos en la columna y virtual text discreto
+      -- El ruff del proyecto, para ver lo mismo que `uv run ruff check`: cada versión
+      -- activa reglas distintas por defecto. Sin él, el de mason solo con las clásicas.
+      vim.lsp.config("ruff", {
+        cmd = function(dispatchers, config)
+          local ruff = binario_venv("ruff", config.root_dir) or "ruff"
+          return vim.lsp.rpc.start({ ruff, "server" }, dispatchers, { cwd = config.root_dir })
+        end,
+        before_init = function(params, config)
+          if not binario_venv("ruff", config.root_dir) then
+            params.initializationOptions = {
+              settings = {
+                configurationPreference = "filesystemFirst",
+                lint = { select = { "E4", "E7", "E9", "F" } },
+              },
+            }
+          end
+        end,
+      })
+
+      -- Diagnósticos: signos en la columna y virtual text discreto. Los hints
+      -- («no se usa») solo atenúan el código, como en VS Code.
       vim.diagnostic.config({
-        virtual_text = { prefix = "●" },
+        virtual_text = { prefix = "●", severity = { min = vim.diagnostic.severity.INFO } },
         severity_sort = true,
-        signs = true,
+        signs = {
+          severity = { min = vim.diagnostic.severity.INFO },
+          text = {
+            [vim.diagnostic.severity.ERROR] = "󰅚",
+            [vim.diagnostic.severity.WARN] = "󰀪",
+            [vim.diagnostic.severity.INFO] = "󰋽",
+            [vim.diagnostic.severity.HINT] = "󰌶",
+          },
+        },
       })
 
       -- Atajos LSP (solo activos en buffers con un servidor adjunto). Aditivos: no
@@ -90,10 +132,6 @@ return {
           end
           if client and client.name == "ruff" then
             client.server_capabilities.hoverProvider = false -- pyright's hover is the useful one
-          end
-          -- Expands snippets and adds imports when a completion item is accepted
-          if client and client:supports_method("textDocument/completion") then
-            vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
           end
 
           local function m(keys, fn, desc)

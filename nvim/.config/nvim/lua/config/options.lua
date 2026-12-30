@@ -30,8 +30,8 @@ opt.scrolloff = 4
 opt.sidescrolloff = 8
 opt.showmode = false
 opt.laststatus = 3 -- a single statusline across all splits (lualine)
-opt.showtabline = 0 -- sin barra de tabs
 opt.cmdheight = 0
+opt.winborder = "rounded" -- mismo borde en todas las ventanas flotantes
 opt.colorcolumn = ""
 opt.fillchars:append({ eob = " " }) -- oculta ~ del final del buffer
 opt.foldenable = false
@@ -59,13 +59,6 @@ opt.hlsearch = true -- (incsearch ya es por defecto)
 -- Archivos
 opt.autoread = true
 opt.undofile = true -- undo persistente (Neovim usa ~/.local/state/nvim/undo y lo crea solo)
-
--- Completado nativo: LSP ("o"), buffer actual, ventanas y buffers abiertos.
--- Rutas de archivo: <C-x><C-f>. Atajos del menú en keymaps.lua.
-opt.autocomplete = true
-opt.complete = { "o", ".", "w", "b" }
-opt.completeopt = { "menu", "menuone", "noselect", "popup" }
-opt.pumheight = 12
 
 -- Ripgrep para :grep
 if vim.fn.executable("rg") == 1 then
