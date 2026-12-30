@@ -105,6 +105,16 @@ else
   skip "neovim ya instalado en $NVIM_PREFIX"
 fi
 
+# ── 2c. fzf-tab (no está en apt) ─────────────────────────────────────────────
+FZF_TAB_DIR="$REAL_HOME/.local/share/zsh/fzf-tab"
+if ! as_user test -d "$FZF_TAB_DIR"; then
+  step "Instalando fzf-tab"
+  as_user git clone -q --depth 1 --branch v1.3.0 https://github.com/Aloxaf/fzf-tab "$FZF_TAB_DIR"
+  ok "fzf-tab instalado en $FZF_TAB_DIR"
+else
+  skip "fzf-tab ya instalado"
+fi
+
 # ── 3. Dotfiles con stow ──────────────────────────────────────────────────────
 step "Aplicando dotfiles con stow"
 mkdir -p "$BACKUP_DIR"

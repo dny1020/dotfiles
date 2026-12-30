@@ -24,6 +24,17 @@ _plugin_source() {
   [[ -f "/usr/share/$1/$1.zsh" ]] && source "/usr/share/$1/$1.zsh"
 }
 
+# --- fzf-tab: Tab abre una lista filtrable (ramas, carpetas, opciones...) -----
+# Va tras compinit y antes de los plugins que envuelven widgets. No está en apt:
+# lo clona setup_debian.sh. `**<Tab>` de fzf sigue funcionando.
+if command -v fzf >/dev/null && [[ -f ~/.local/share/zsh/fzf-tab/fzf-tab.plugin.zsh ]]; then
+  source ~/.local/share/zsh/fzf-tab/fzf-tab.plugin.zsh
+  zstyle ':completion:*' menu no                       # el menú lo pone fzf-tab
+  zstyle ':completion:*:descriptions' format '[%d]'    # agrupa por tipo; < y > cambian de grupo
+  zstyle ':fzf-tab:*' switch-group '<' '>'
+  zstyle ':fzf-tab:complete:(cd|__zoxide_z):*' fzf-preview 'eza -1 --color=always $realpath'
+fi
+
 # --- zsh-autosuggestions (la sugerencia gris desde historial) ---------------
 if _plugin_source zsh-autosuggestions; then
   ZSH_AUTOSUGGEST_STRATEGY=(history completion)  # historial y, si no, completado
