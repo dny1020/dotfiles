@@ -63,6 +63,9 @@
     },
     "claude-opus-4-7": {
       "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high"
     }
   },
   "awaySummaryEnabled": false,
@@ -71,7 +74,7 @@
     "enabled": true,
     "mode": "hold"
   },
-  "theme": "dark-ansi",
+  "theme": "dark-daltonized",
   "editorMode": "vim",
   "verbose": false,
   "preferredNotifChannel": "auto",
