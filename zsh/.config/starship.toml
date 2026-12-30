@@ -1,10 +1,11 @@
 # ~/.config/starship.toml
-# Prompt minimalista de 2 líneas: colores suaves, iconos Nerd Font discretos.
+# Prompt de 2 líneas con bloques en degradado Dracula (morado → rosa → naranja).
+# Cada bloque pinta su separador con prev_bg: si un módulo no sale, no deja hueco.
 # Muestra SOLO contexto útil (dir, git, y lenguaje/cloud únicamente si existe en
 # la carpeta). Oculta host/usuario/fecha/hora/memoria/etc. Versionado en dotfiles.
 
 add_newline = true
-palette = "suave"
+palette = "dracula"
 
 # Orden visible. Todo módulo NO listado aquí queda oculto automáticamente.
 format = """
@@ -21,6 +22,7 @@ $terraform\
 $aws\
 $kubernetes\
 $cmd_duration\
+[](fg:prev_bg)\
 $line_break\
 $character"""
 
@@ -28,31 +30,38 @@ $character"""
 command_timeout = 800
 scan_timeout = 30
 
-# Paleta casi monocromática y suave (piensa "macOS Terminal", no setup gamer)
-[palettes.suave]
-azul     = "#82aaff"  # directorio
-verde    = "#a6da95"  # git / éxito
-amarillo = "#eed49f"  # git con cambios
-rojo     = "#ed8796"  # errores
-gris     = "#939ab7"  # todo lo demás (lenguajes, cloud, duración)
+[palettes.dracula]
+tono1  = "#bd93f9"  # sistema
+tono2  = "#d38af0"  # carpeta o raíz del repo
+tono3  = "#e982db"  # subcarpeta dentro del repo
+tono4  = "#ff79c6"  # rama
+tono5  = "#ffb86c"  # cambios de git
+fondo  = "#44475a"  # lenguajes, cloud y duración
+claro  = "#f8f8f2"
+oscuro = "#282a36"
+verde  = "#50fa7b"
+rojo   = "#ff5555"
+amarillo = "#f1fa8c"
+
+[username]
+format = "[](fg:prev_bg bg:rojo)[ $user ](fg:oscuro bg:rojo)"
 
 [directory]
-style = "azul"
 home_symbol = " ~"
-truncation_length = 3
+truncation_length = 5
+truncation_symbol = "…/"
+repo_root_style = "tono2"  # sin esto starship ignora repo_root_format
 truncate_to_repo = true
-read_only = " "
-read_only_style = "rojo"
-format = "[ $path]($style)[$read_only]($read_only_style) "
+read_only = " "
+format = "[](fg:prev_bg bg:tono2)[  $path ](fg:oscuro bg:tono2)[$read_only](fg:oscuro bg:tono2)"
+repo_root_format = "[](fg:prev_bg bg:tono2)[  $repo_root ](fg:oscuro bg:tono2)[$read_only](fg:oscuro bg:tono2)([](fg:prev_bg bg:tono3)[ $path ](fg:oscuro bg:tono3))"
 
 [git_branch]
-symbol = " "
-style = "verde"
-format = "[$symbol$branch]($style) "
+symbol = " "
+format = "[](fg:prev_bg bg:tono4)[ $symbol$branch ](fg:oscuro bg:tono4)"
 
 [git_status]
-style = "amarillo"
-format = "([$all_status$ahead_behind]($style))"
+format = "([](fg:prev_bg bg:tono5)[ $all_status$ahead_behind](fg:oscuro bg:tono5))"
 ahead      = "${count} "
 behind     = "${count} "
 diverged   = "${ahead_count}${behind_count} "
@@ -66,11 +75,10 @@ conflicted = "${count} "
 
 [os]
 disabled = false
-style = "gris"
-format = "[$symbol]($style)"
+format = "[](fg:tono1)[$symbol](fg:oscuro bg:tono1)"
 
 [os.symbols]
-Debian   = " "
+Debian   = " "  # el pingüino; el logo de Debian es U+F306
 Ubuntu   = " "
 Raspbian = " "
 Macos    = " "
@@ -78,50 +86,42 @@ Linux    = " "
 
 [golang]
 symbol = " "
-style = "gris"
-format = "[$symbol$version]($style) "
+format = "[](fg:prev_bg bg:fondo)[ $symbol$version ](fg:claro bg:fondo)"
 
 [docker_context]
 symbol = " "
-style = "gris"
-format = "[$symbol$context]($style) "
+format = "[](fg:prev_bg bg:fondo)[ $symbol$context ](fg:claro bg:fondo)"
 
 [python]
-symbol = " "
-style = "gris"
-format = "[$symbol$version]($style) "
+symbol = " "
+format = "[](fg:prev_bg bg:fondo)[ $symbol$version ](fg:claro bg:fondo)"
 
 [nodejs]
-symbol = " "
-style = "gris"
-format = "[$symbol$version]($style) "
+symbol = " "
+format = "[](fg:prev_bg bg:fondo)[ $symbol$version ](fg:claro bg:fondo)"
 
 [terraform]
 symbol = "󱁢 "
-style = "gris"
 # workspace (rápido). Mostrar versión obliga a ejecutar `terraform version` (lento) → omitido.
-format = "[$symbol$workspace]($style) "
+format = "[](fg:prev_bg bg:fondo)[ $symbol$workspace ](fg:claro bg:fondo)"
 
 [aws]
-symbol = " "
-style = "gris"
+symbol = " "
 # Solo aparece si hay un PERFIL activo (no por una región por defecto del entorno).
 # El grupo (...) se oculta cuando $profile está vacío.
-format = "([$symbol$profile]($style) )"
+format = "([](fg:prev_bg bg:fondo)[ $symbol$profile ](fg:claro bg:fondo))"
 
 [kubernetes]
 disabled = false
 symbol = "☸ "
-style = "gris"
-format = "[$symbol$context]($style) "
+format = "[](fg:prev_bg bg:fondo)[ $symbol$context ](fg:claro bg:fondo)"
 # Solo aparece en carpetas con manifiestos/charts (evita ruido y errores caros).
 detect_files = ["k8s", "kustomization.yaml", "Chart.yaml"]
 detect_folders = ["k8s", ".kube"]
 
 [cmd_duration]
 min_time = 2000  # solo si el último comando tardó > 2 s
-style = "gris"
-format = "[ $duration]($style) "
+format = "[](fg:prev_bg bg:fondo)[  $duration ](fg:claro bg:fondo)"
 
 [character]
 success_symbol = "[❯](verde)"
