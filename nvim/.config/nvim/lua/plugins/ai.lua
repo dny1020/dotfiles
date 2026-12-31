@@ -42,9 +42,9 @@ return {
       endpoint_fim = servidor .. "/infill",
       enable_at_startup = false, -- se activa en config(), al pulsar <A-i> por primera vez
       auto_fim = false,
-      -- Contexto corto a propósito: en CPU, 32 líneas tardaban 6-8 s y 16 unos 4 s.
-      n_prefix = 16,
-      n_suffix = 4,
+      -- Contexto corto a propósito: en CPU, 32/8 líneas tardan 7-9 s y 16/4 unos 4 s.
+      n_prefix = 32,
+      n_suffix = 8,
       n_predict = 64,
       ring_n_chunks = 0,
       show_info = 0,
