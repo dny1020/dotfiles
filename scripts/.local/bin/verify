@@ -17,6 +17,7 @@ if [ -f setup_debian.sh ]; then
     run bash -n setup_debian.sh setup_environment.sh tests/setup_environment_test.sh
     run bash tests/setup_environment_test.sh
     run zsh -n zsh/.zshrc
+    run zsh -f tests/ai_test.zsh
     run git diff --check
 fi
 

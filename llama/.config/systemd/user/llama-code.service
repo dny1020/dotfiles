@@ -1,0 +1,14 @@
+[Unit]
+Description=llama.cpp server para código (Qwen3.5-4B)
+After=network.target
+
+[Service]
+Type=simple
+# Solo para `aicode` en zsh: ~5 tok/s en CPU, demasiado lento para autocompletar.
+# Tras 5 min sin uso libera el modelo (4,7 GB -> 0,1 GB) y lo recarga al pedirlo.
+ExecStart=%h/llama.cpp/build/bin/llama-server -m %h/models/Qwen3.5-4B-Q4_K_M.gguf --host 127.0.0.1 --port 8083 -t 8 -c 16384 -np 1 --reasoning off --sleep-idle-seconds 300
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
